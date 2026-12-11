@@ -1,0 +1,88 @@
+No files changed, compilation skipped
+
+Ran 23 tests for test/GasSentinel.t.sol:GasSentinelTest
+[PASS] testAuthorizedExecution() (gas: 100915)
+[PASS] testBudgetExhaustion() (gas: 248982)
+[PASS] testCallLimitExhaustion() (gas: 648816)
+[PASS] testCapabilityIsolation() (gas: 82317)
+[PASS] testExcessiveFeeBlocked() (gas: 68161)
+[PASS] testExcessiveGasBlocked() (gas: 68039)
+[PASS] testFuzzGasLimitBoundary(uint64) (runs: 1000, μ: 114761, ~: 109265)
+[PASS] testFuzzUnauthorizedSender(address) (runs: 1000, μ: 58771, ~: 58774)
+[PASS] testGrantCannotResetBudget() (gas: 96399)
+[PASS] testIdentityIsolation() (gas: 82382)
+[PASS] testMalformedCalldataBlocked() (gas: 64693)
+[PASS] testMalformedPayerDataBlocked() (gas: 58203)
+[PASS] testMultiCallBlocked() (gas: 63593)
+[PASS] testNonZeroValueBlocked() (gas: 64230)
+[PASS] testPause() (gas: 103163)
+[PASS] testPreviewDoesNotConsumeBudget() (gas: 52578)
+[PASS] testRevocation() (gas: 134081)
+[PASS] testSenderSpoofBlocked() (gas: 60147)
+[PASS] testUnauthorizedAccountBlocked() (gas: 63018)
+[PASS] testUnauthorizedGrantBlocked() (gas: 41085)
+[PASS] testWrongChainBlocked() (gas: 58036)
+[PASS] testWrongSelectorBlocked() (gas: 65576)
+[PASS] testWrongTargetBlocked() (gas: 64207)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 74.53ms (152.58ms CPU time)
+
+Ran 1 test for test/GasSentinelInvariant.t.sol:GasSentinelInvariantTest
+[PASS]
+GasSentinelInvariantTest invariants:
+[PASS] invariant_AtomicAccounting
+[PASS] invariant_BudgetConservation
+[PASS] invariant_CrossCapabilityIsolation
+[PASS] invariant_DecisionConsistency
+[PASS] invariant_UnauthorizedAccountHasNoBudget
+ GasSentinelInvariantTest invariants (runs: 256, calls: 16384, reverts: 0)
+
+╭-----------------+----------+-------+---------+----------╮
+| Contract        | Selector | Calls | Reverts | Discards |
++=========================================================+
+| SentinelHandler | exercise | 16384 | 0       | 0        |
+╰-----------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 11.30s (11.30s CPU time)
+
+╭------------------------------------------+-----------------+--------+--------+--------+---------╮
+| src/GasSentinel.sol:GasSentinel Contract |                 |        |        |        |         |
++=================================================================================================+
+| Deployment Cost                          | Deployment Size |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                        0 |            6187 |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                          |                 |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                            | Min             | Avg    | Median | Max    | # Calls |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| getCapability                            |           10119 |  10119 |  10119 |  10119 |   99743 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| grantCapability                          |           23810 | 115755 | 118204 | 118216 |      76 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| preview                                  |           15639 |  15639 |  15639 |  15639 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| revokeCapability                         |           29018 |  29018 |  29018 |  29018 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| setPaused                                |           44762 |  44762 |  44762 |  44762 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| willPay                                  |           26802 |  34714 |  29963 |  49299 |   16994 |
+╰------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+╭----------------------------------------------------------+-----------------+--------+--------+--------+---------╮
+| test/GasSentinelInvariant.t.sol:SentinelHandler Contract |                 |        |        |        |         |
++=================================================================================================================+
+| Deployment Cost                                          | Deployment Size |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                  1950333 |            8811 |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                          |                 |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                            | Min             | Avg    | Median | Max    | # Calls |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| accountingViolation                                      |            2345 |   2345 |   2345 |   2345 |       1 |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| exercise                                                 |          128820 | 144575 | 135842 | 216174 |   16449 |
+╰----------------------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+
+Ran 2 test suites in 11.41s (11.38s CPU time): 24 tests passed, 0 failed, 0 skipped (24 total tests)

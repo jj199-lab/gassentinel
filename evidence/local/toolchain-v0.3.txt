@@ -1,0 +1,5 @@
+forge Version: 1.8.7
+Commit SHA: 985eeea031d79922cd654d4e94e6c3701e1c7d73
+Build Timestamp: 2026-10-29T15:16:03.088196310Z (1793286963)
+Build Profile: dist
+832eb1140185f962206d31eea53fcd862d6d1c5b

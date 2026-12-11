@@ -22,7 +22,8 @@ contract GasSentinel is ISponsor {
         InvalidGasLimit,
         InvalidGasPrice,
         BudgetExceeded,
-        CallLimitExceeded
+        CallLimitExceeded,
+        InvalidCalldataHash
     }
 
     struct Capability {
@@ -42,6 +43,10 @@ contract GasSentinel is ISponsor {
     address public immutable owner;
 
     bool public paused;
+
+    mapping(address => mapping(bytes32 => bytes32)) public requiredCalldataHash;
+
+    event IntentRestricted(address indexed user, bytes32 indexed capabilityId, bytes32 calldataHash);
 
     mapping(address => mapping(bytes32 => Capability)) private capabilities;
 
@@ -118,6 +123,22 @@ contract GasSentinel is ISponsor {
         });
 
         emit CapabilityGranted(user, capabilityId, target, selector, budget, callLimit);
+    }
+
+    /// @notice Irreversibly restrict a capability
+    /// to an exact calldata hash.
+    function restrictIntent(address user, bytes32 capabilityId, bytes32 calldataHash) external onlyOwner {
+        Capability storage cap = capabilities[user][capabilityId];
+
+        if (!cap.exists) revert CapabilityNotFound();
+
+        if (cap.revoked || calldataHash == bytes32(0) || requiredCalldataHash[user][capabilityId] != bytes32(0)) {
+            revert InvalidConfiguration();
+        }
+
+        requiredCalldataHash[user][capabilityId] = calldataHash;
+
+        emit IntentRestricted(user, capabilityId, calldataHash);
     }
 
     function revokeCapability(address user, bytes32 capabilityId) external onlyOwner {
@@ -217,6 +238,12 @@ contract GasSentinel is ISponsor {
 
         if (c.data.length < 4 || c.data.length != cap.calldataLength) {
             return (Decision.InvalidCalldata, id, 0);
+        }
+
+        bytes32 intentHash = requiredCalldataHash[authenticatedSender][id];
+
+        if (intentHash != bytes32(0) && keccak256(c.data) != intentHash) {
+            return (Decision.InvalidCalldataHash, id, 0);
         }
 
         if (bytes4(c.data[:4]) != cap.selector) {

@@ -303,4 +303,68 @@ contract GasSentinelTest is Test {
         assertEq(_budget(A, CAP2), BUDGET);
         assertEq(_budget(B, CAP1), BUDGET);
     }
+
+    function testExactIntentApproved() public {
+        ISponsor.PaymentContext memory ctx = _context(A, CAP1);
+
+        sentinel.restrictIntent(A, CAP1, keccak256(ctx.calls[0].data));
+
+        vm.prank(A);
+        assertTrue(sentinel.willPay(ctx));
+    }
+
+    function testExactIntentWrongArgumentBlocked() public {
+        ISponsor.PaymentContext memory ctx = _context(A, CAP1);
+
+        sentinel.restrictIntent(A, CAP1, keccak256(ctx.calls[0].data));
+
+        ctx.calls[0].data = abi.encodeWithSelector(SELECTOR, uint256(0));
+
+        vm.prank(A);
+        assertFalse(sentinel.willPay(ctx));
+
+        assertEq(_budget(A, CAP1), BUDGET);
+    }
+
+    function testIntentRestrictionCannotBeReplaced() public {
+        bytes32 hash = keccak256(abi.encodeWithSelector(SELECTOR, uint256(1)));
+
+        sentinel.restrictIntent(A, CAP1, hash);
+
+        vm.expectRevert(GasSentinel.InvalidConfiguration.selector);
+
+        sentinel.restrictIntent(A, CAP1, keccak256("replacement"));
+    }
+
+    function testUnauthorizedIntentRestrictionBlocked() public {
+        vm.prank(C);
+
+        vm.expectRevert(GasSentinel.Unauthorized.selector);
+
+        sentinel.restrictIntent(A, CAP1, keccak256("unauthorized"));
+    }
+
+    function testIntentRestrictionIsCapabilityLocal() public {
+        ISponsor.PaymentContext memory ctx = _context(A, CAP1);
+
+        sentinel.restrictIntent(A, CAP1, keccak256(ctx.calls[0].data));
+
+        assertEq(sentinel.requiredCalldataHash(A, CAP2), bytes32(0));
+
+        assertEq(sentinel.requiredCalldataHash(B, CAP1), bytes32(0));
+
+        assertEq(_budget(A, CAP1), BUDGET);
+    }
+
+    function testFuzzExactIntent(uint256 argument) public {
+        ISponsor.PaymentContext memory ctx = _context(A, CAP1);
+
+        sentinel.restrictIntent(A, CAP1, keccak256(ctx.calls[0].data));
+
+        ctx.calls[0].data = abi.encodeWithSelector(SELECTOR, argument);
+
+        vm.prank(A);
+
+        assertEq(sentinel.willPay(ctx), argument == 1);
+    }
 }

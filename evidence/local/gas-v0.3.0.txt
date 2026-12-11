@@ -1,0 +1,98 @@
+No files changed, compilation skipped
+
+Ran 29 tests for test/GasSentinel.t.sol:GasSentinelTest
+[PASS] testAuthorizedExecution() (gas: 103313)
+[PASS] testBudgetExhaustion() (gas: 253734)
+[PASS] testCallLimitExhaustion() (gas: 674952)
+[PASS] testCapabilityIsolation() (gas: 84693)
+[PASS] testExactIntentApproved() (gas: 121535)
+[PASS] testExactIntentWrongArgumentBlocked() (gas: 118085)
+[PASS] testExcessiveFeeBlocked() (gas: 70559)
+[PASS] testExcessiveGasBlocked() (gas: 70415)
+[PASS] testFuzzExactIntent(uint256) (runs: 1000, μ: 106646, ~: 106383)
+[PASS] testFuzzGasLimitBoundary(uint64) (runs: 1000, μ: 117031, ~: 111663)
+[PASS] testFuzzUnauthorizedSender(address) (runs: 1000, μ: 58885, ~: 58885)
+[PASS] testGrantCannotResetBudget() (gas: 98753)
+[PASS] testIdentityIsolation() (gas: 84670)
+[PASS] testIntentRestrictionCannotBeReplaced() (gas: 92314)
+[PASS] testIntentRestrictionIsCapabilityLocal() (gas: 102547)
+[PASS] testMalformedCalldataBlocked() (gas: 64782)
+[PASS] testMalformedPayerDataBlocked() (gas: 58292)
+[PASS] testMultiCallBlocked() (gas: 63682)
+[PASS] testNonZeroValueBlocked() (gas: 64297)
+[PASS] testPause() (gas: 103252)
+[PASS] testPreviewDoesNotConsumeBudget() (gas: 54909)
+[PASS] testRevocation() (gas: 136502)
+[PASS] testSenderSpoofBlocked() (gas: 60236)
+[PASS] testUnauthorizedAccountBlocked() (gas: 63085)
+[PASS] testUnauthorizedGrantBlocked() (gas: 41063)
+[PASS] testUnauthorizedIntentRestrictionBlocked() (gas: 37600)
+[PASS] testWrongChainBlocked() (gas: 58103)
+[PASS] testWrongSelectorBlocked() (gas: 67986)
+[PASS] testWrongTargetBlocked() (gas: 64274)
+Suite result: ok. 29 passed; 0 failed; 0 skipped; finished in 278.53ms (788.24ms CPU time)
+
+Ran 1 test for test/GasSentinelInvariant.t.sol:GasSentinelInvariantTest
+[PASS]
+GasSentinelInvariantTest invariants:
+[PASS] invariant_AtomicAccounting
+[PASS] invariant_BudgetConservation
+[PASS] invariant_CrossCapabilityIsolation
+[PASS] invariant_DecisionConsistency
+[PASS] invariant_UnauthorizedAccountHasNoBudget
+ GasSentinelInvariantTest invariants (runs: 256, calls: 16384, reverts: 0)
+
+╭-----------------+----------+-------+---------+----------╮
+| Contract        | Selector | Calls | Reverts | Discards |
++=========================================================+
+| SentinelHandler | exercise | 16384 | 0       | 0        |
+╰-----------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 17.20s (17.19s CPU time)
+
+╭------------------------------------------+-----------------+--------+--------+--------+---------╮
+| src/GasSentinel.sol:GasSentinel Contract |                 |        |        |        |         |
++=================================================================================================+
+| Deployment Cost                          | Deployment Size |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                        0 |            6820 |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                          |                 |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                            | Min             | Avg    | Median | Max    | # Calls |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| getCapability                            |           10119 |  10119 |  10119 |  10119 |   99745 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| grantCapability                          |           23788 | 116201 | 118182 | 118194 |      94 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| preview                                  |           17948 |  17948 |  17948 |  17948 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| requiredCalldataHash                     |            2719 |   2719 |   2719 |   2719 |       2 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| restrictIntent                           |           22671 |  49202 |  49388 |  49388 |     263 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| revokeCapability                         |           28996 |  28996 |  28996 |  28996 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| setPaused                                |           44762 |  44762 |  44762 |  44762 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| willPay                                  |           26869 |  35617 |  30042 |  52013 |   17253 |
+╰------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+╭----------------------------------------------------------+-----------------+--------+--------+--------+---------╮
+| test/GasSentinelInvariant.t.sol:SentinelHandler Contract |                 |        |        |        |         |
++=================================================================================================================+
+| Deployment Cost                                          | Deployment Size |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                  1950333 |            8811 |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                          |                 |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                            | Min             | Avg    | Median | Max    | # Calls |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| accountingViolation                                      |            2345 |   2345 |   2345 |   2345 |       1 |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| exercise                                                 |          128977 | 145389 | 135909 | 218550 |   16449 |
+╰----------------------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+
+Ran 2 test suites in 17.37s (17.48s CPU time): 30 tests passed, 0 failed, 0 skipped (30 total tests)

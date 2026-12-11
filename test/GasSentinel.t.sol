@@ -367,4 +367,30 @@ contract GasSentinelTest is Test {
 
         assertEq(sentinel.willPay(ctx), argument == 1);
     }
+
+    function testDirectInvocationIsSelfScoped() public {
+        ISponsor.PaymentContext memory ctx = _context(A, CAP1);
+
+        uint256 reserve = uint256(ctx.gasLimit) * ctx.maxFeePerGas;
+
+        vm.prank(A);
+
+        assertTrue(sentinel.willPay(ctx));
+
+        assertEq(_budget(A, CAP1), BUDGET - reserve);
+
+        assertEq(_budget(B, CAP1), BUDGET);
+        assertEq(_budget(A, CAP2), BUDGET);
+    }
+
+    function testDirectInvocationCannotDebitVictim() public {
+        ISponsor.PaymentContext memory ctx = _context(B, CAP1);
+
+        vm.prank(A);
+
+        assertFalse(sentinel.willPay(ctx));
+
+        assertEq(_budget(B, CAP1), BUDGET);
+        assertEq(_budget(A, CAP1), BUDGET);
+    }
 }

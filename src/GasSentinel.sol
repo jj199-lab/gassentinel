@@ -44,6 +44,20 @@ contract GasSentinel is ISponsor {
 
     bool public paused;
 
+    bool public vaultExitPending;
+    bool private lifecycleEntered;
+
+    error LifecycleReentrancy();
+    error VaultExitPending();
+
+    modifier nonReentrantLifecycle() {
+        if (lifecycleEntered) revert LifecycleReentrancy();
+
+        lifecycleEntered = true;
+        _;
+        lifecycleEntered = false;
+    }
+
     mapping(address => mapping(bytes32 => bytes32)) public requiredCalldataHash;
 
     event IntentRestricted(address indexed user, bytes32 indexed capabilityId, bytes32 calldataHash);
@@ -51,6 +65,13 @@ contract GasSentinel is ISponsor {
     mapping(address => mapping(bytes32 => Capability)) private capabilities;
 
     error Unauthorized();
+    error PolicyMustBePaused();
+    error RecoveryFailed();
+
+    event VaultExitRequested(uint256 amount);
+    event VaultExitClaimed(uint256 received);
+    event FundsRecovered(address indexed recipient, uint256 amount);
+
     error InvalidConfiguration();
     error CapabilityAlreadyExists();
     error CapabilityNotFound();
@@ -155,16 +176,18 @@ contract GasSentinel is ISponsor {
         return capabilities[user][capabilityId];
     }
 
-    function setPaused(bool value) external onlyOwner {
+    function setPaused(bool value) external onlyOwner nonReentrantLifecycle {
+        if (!value && vaultExitPending) revert VaultExitPending();
+
         paused = value;
         emit PauseUpdated(value);
     }
 
-    function setVaultMaxGasPrice(uint256 priceWei) external onlyOwner {
+    function setVaultMaxGasPrice(uint256 priceWei) external onlyOwner nonReentrantLifecycle {
         registry.setMaxGasPrice(priceWei);
     }
 
-    function fundAndLock() external payable onlyOwner {
+    function fundAndLock() external payable onlyOwner nonReentrantLifecycle {
         registry.lockFor{value: msg.value}(address(this));
     }
 
@@ -172,13 +195,48 @@ contract GasSentinel is ISponsor {
         return registry.lockedBalanceOf(address(this));
     }
 
-    function requestVaultExit() external onlyOwner {
-        registry.withdraw(registry.lockedBalanceOf(address(this)));
+    function requestVaultExit() external onlyOwner nonReentrantLifecycle {
+        uint256 amount = registry.lockedBalanceOf(address(this));
+
+        if (amount == 0) revert InvalidConfiguration();
+
+        paused = true;
+        emit PauseUpdated(true);
+
+        if (vaultExitPending) revert VaultExitPending();
+
+        vaultExitPending = true;
+
+        emit VaultExitRequested(amount);
+
+        registry.withdraw(amount);
     }
 
-    function claimVaultExit() external onlyOwner {
+    function claimVaultExit() external onlyOwner nonReentrantLifecycle {
+        if (!paused) revert PolicyMustBePaused();
+
+        uint256 beforeBalance = address(this).balance;
+
         registry.claim();
+
+        vaultExitPending = false;
+
+        emit VaultExitClaimed(address(this).balance - beforeBalance);
     }
+
+    function recoverUnlockedFunds(address payable recipient, uint256 amount) external onlyOwner nonReentrantLifecycle {
+        if (!paused) revert PolicyMustBePaused();
+
+        if (recipient == address(0) || amount == 0 || amount > address(this).balance) revert InvalidConfiguration();
+
+        emit FundsRecovered(recipient, amount);
+
+        (bool success,) = recipient.call{value: amount}("");
+
+        if (!success) revert RecoveryFailed();
+    }
+
+    receive() external payable {}
 
     /// @notice Read-only prediction, not an execution guarantee.
     function preview(PaymentContext calldata ctx)

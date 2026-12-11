@@ -1,0 +1,12 @@
+{
+  "project": "GasSentinel",
+  "version": "0.3.0",
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "contract": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+  "deployer": "0xE20fF81C325Fe41b3bf2bfa5C0dAF2235A436738",
+  "registry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+  "deploymentTx": "0x1f7f1bbd87011e375de1a0a11ab5a81e869c7d8e8bde859c84a4e4391e32c61b",
+  "repository": "https://github.com/jj199-lab/gassentinel",
+  "fundingStatus": "pending"
+}

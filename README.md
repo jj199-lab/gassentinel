@@ -6,7 +6,7 @@ Capability-scoped native gas sponsorship security for Pharos.
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.24-blue)
 ![Tests](https://img.shields.io/badge/Foundry-50%20Passing-brightgreen)
 ![Invariants](https://img.shields.io/badge/Security%20Invariants-5-brightgreen)
-![Status](https://img.shields.io/badge/Status-Predeployment-orange)
+![Status](https://img.shields.io/badge/Status-Testnet%20Deployed-brightgreen)
 
 ## Overview
 
@@ -207,7 +207,14 @@ The forge-std dependency is included in the repository.
 - Network: Pharos Atlantic Testnet
 - Chain ID: 688689
 - Explorer: https://atlantic.pharosscan.xyz
-- Deployment: Pending
+- Deployment: Confirmed
+- Contract: `0xef08f0f7da43FBF1D03AA6451222540ce2148925`
+- Deployment block: 34384578
+- Deployment gas: 1707761
+- Deployment fee: 0.001707761 PROS
+- Deployment transaction: [View on PharosScan](https://atlantic.pharosscan.xyz/tx/0x1f7f1bbd87011e375de1a0a11ab5a81e869c7d8e8bde859c84a4e4391e32c61b)
+- Registry funding: Pending organizer approval
+- Native custom-sponsor execution: Pending
 
 ## Competition
 

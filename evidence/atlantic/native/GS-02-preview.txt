@@ -1,0 +1,64 @@
+=== ADVERSARIAL PREVIEW ===
+{
+  "id": "GS-02",
+  "name": "Unauthorized argument modification",
+  "mode": "--dry-run",
+  "transactionHash": "0xde88e12aafb7ac2e8c311f25f202f899dad36128b8a726826cb1db82e5db07fc",
+  "decoded": {
+    "type": "0x53",
+    "hash": "0xde88e12aafb7ac2e8c311f25f202f899dad36128b8a726826cb1db82e5db07fc",
+    "chainId": "688689",
+    "nonce": "5",
+    "maxPriorityFeePerGas": "0",
+    "maxFeePerGas": "10000000000",
+    "gasLimit": "76246",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "value": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000002",
+    "accessList": [],
+    "payer": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+    "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "sender": "0x7772402c42eA1c02153190A4d448De031056DCD1",
+    "upfrontMaxCostWei": "762460000000000"
+  },
+  "before": {
+    "block": "0x20d77a7",
+    "senderBalanceWei": "19921651000000000",
+    "lockedBalanceWei": "204999950166000000000",
+    "paused": false,
+    "capabilities": {
+      "execution": {
+        "budgetWei": "19237540000000000",
+        "calls": "9",
+        "exists": true,
+        "revoked": false
+      },
+      "maintenance": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "standard": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "unauthorizedC": {
+        "budgetWei": "0",
+        "calls": "0",
+        "exists": false,
+        "revoked": false
+      }
+    }
+  },
+  "preview": {
+    "decision": "15",
+    "reason": "InvalidCalldataHash",
+    "capabilityId": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "reservedWei": "0"
+  }
+}
+GS-02 DRY RUN PASSED
+Nothing broadcast.

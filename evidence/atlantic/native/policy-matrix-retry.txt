@@ -1,0 +1,21 @@
+[PASS] PM-01 Authorized exact intent: Approved
+[PASS] PM-02 Modified argument: InvalidCalldataHash
+[PASS] PM-03 Unauthorized Wallet C: InvalidCapability
+[PASS] PM-04 Unauthorized destination: InvalidTarget
+[PASS] PM-05 Nonzero value: NonZeroValue
+[PASS] PM-06 Excessive gas limit: InvalidGasLimit
+[PASS] PM-07 Excessive gas price: InvalidGasPrice
+[PASS] PM-08 Multiple calls: InvalidCallCount
+[PASS] PM-09 Unknown capability: InvalidCapability
+[PASS] PM-10 Malformed capability data: InvalidCapability
+[PASS] PM-11 Wrong chain: WrongChain
+[PASS] PM-12 Authorized maintenance intent: Approved
+[PASS] PM-13 Execution intent under maintenance capability: InvalidCalldataHash
+[PASS] PM-14 Wallet B standard capability: Approved
+[PASS] PM-15 Wallet B borrowing Wallet A capability: InvalidCapability
+[PASS] PM-16 Truncated calldata: InvalidCalldata
+
+=== POLICY MATRIX SUMMARY ===
+Passed: 16/16
+Failed: 0
+Transactions broadcast: 0

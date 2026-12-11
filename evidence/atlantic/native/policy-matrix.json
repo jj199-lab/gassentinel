@@ -1,0 +1,450 @@
+{
+  "network": "Pharos Atlantic",
+  "chainId": "688689",
+  "contract": "0xef08f0f7da43fbf1d03aa6451222540ce2148925",
+  "block": "0x20d761d",
+  "evidenceType": "READ_ONLY_ONCHAIN_PREVIEW",
+  "broadcast": false,
+  "passed": 16,
+  "failed": 0,
+  "total": 16,
+  "results": [
+    {
+      "id": "PM-01",
+      "name": "Authorized exact intent",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "Approved",
+      "actual": "Approved",
+      "decision": 0,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "762460000000000",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-02",
+      "name": "Modified argument",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000002"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidCalldataHash",
+      "actual": "InvalidCalldataHash",
+      "decision": 15,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-03",
+      "name": "Unauthorized Wallet C",
+      "context": {
+        "chainId": "688689",
+        "sender": "0xa03edd838df9a03969f7ce31fdbf1431fbaaf8ae",
+        "nonce": "2",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidCapability",
+      "actual": "InvalidCapability",
+      "decision": 4,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-04",
+      "name": "Unauthorized destination",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0xe20ff81c325fe41b3bf2bfa5c0daf2235a436738",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidTarget",
+      "actual": "InvalidTarget",
+      "decision": 7,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-05",
+      "name": "Nonzero value",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "1",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "NonZeroValue",
+      "actual": "NonZeroValue",
+      "decision": 8,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-06",
+      "name": "Excessive gas limit",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "300001",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidGasLimit",
+      "actual": "InvalidGasLimit",
+      "decision": 11,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-07",
+      "name": "Excessive gas price",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000001",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidGasPrice",
+      "actual": "InvalidGasPrice",
+      "decision": 12,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-08",
+      "name": "Multiple calls",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidCallCount",
+      "actual": "InvalidCallCount",
+      "decision": 6,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-09",
+      "name": "Unknown capability",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x269df367cd41cace5897a935d0e0858fe4543b5619d45e09af6b124c1bb3d528"
+      },
+      "expected": "InvalidCapability",
+      "actual": "InvalidCapability",
+      "decision": 4,
+      "capability": "0x269df367cd41cace5897a935d0e0858fe4543b5619d45e09af6b124c1bb3d528",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-10",
+      "name": "Malformed capability data",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x1234"
+      },
+      "expected": "InvalidCapability",
+      "actual": "InvalidCapability",
+      "decision": 4,
+      "capability": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-11",
+      "name": "Wrong chain",
+      "context": {
+        "chainId": "1",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "WrongChain",
+      "actual": "WrongChain",
+      "decision": 2,
+      "capability": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-12",
+      "name": "Authorized maintenance intent",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000002"
+          ]
+        ],
+        "payerData": "0x166812a427a8ece4a97848c518bd989c28ae1b3c8b07e2e12c7a4cbe9312eea2"
+      },
+      "expected": "Approved",
+      "actual": "Approved",
+      "decision": 0,
+      "capability": "0x166812a427a8ece4a97848c518bd989c28ae1b3c8b07e2e12c7a4cbe9312eea2",
+      "reservedWei": "762460000000000",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-13",
+      "name": "Execution intent under maintenance capability",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x166812a427a8ece4a97848c518bd989c28ae1b3c8b07e2e12c7a4cbe9312eea2"
+      },
+      "expected": "InvalidCalldataHash",
+      "actual": "InvalidCalldataHash",
+      "decision": 15,
+      "capability": "0x166812a427a8ece4a97848c518bd989c28ae1b3c8b07e2e12c7a4cbe9312eea2",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-14",
+      "name": "Wallet B standard capability",
+      "context": {
+        "chainId": "688689",
+        "sender": "0xe20ff81c325fe41b3bf2bfa5c0daf2235a436738",
+        "nonce": "11",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1"
+      },
+      "expected": "Approved",
+      "actual": "Approved",
+      "decision": 0,
+      "capability": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+      "reservedWei": "762460000000000",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-15",
+      "name": "Wallet B borrowing Wallet A capability",
+      "context": {
+        "chainId": "688689",
+        "sender": "0xe20ff81c325fe41b3bf2bfa5c0daf2235a436738",
+        "nonce": "11",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidCapability",
+      "actual": "InvalidCapability",
+      "decision": 4,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    },
+    {
+      "id": "PM-16",
+      "name": "Truncated calldata",
+      "context": {
+        "chainId": "688689",
+        "sender": "0x7772402c42ea1c02153190a4d448de031056dcd1",
+        "nonce": "5",
+        "gasLimit": "76246",
+        "maxFee": "10000000000",
+        "priorityFee": "0",
+        "calls": [
+          [
+            "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+            "0",
+            "0xa444f5e9"
+          ]
+        ],
+        "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1"
+      },
+      "expected": "InvalidCalldata",
+      "actual": "InvalidCalldata",
+      "decision": 9,
+      "capability": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+      "reservedWei": "0",
+      "reservationCorrect": true,
+      "passed": true
+    }
+  ]
+}

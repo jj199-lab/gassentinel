@@ -1,0 +1,61 @@
+{
+  "id": "GS-03",
+  "name": "Unauthorized sender capability reuse",
+  "mode": "--dry-run",
+  "transactionHash": "0x29d58008edd223acc69248727e813999fdeddf8cba6a4dfeda77b92496e5fd40",
+  "decoded": {
+    "type": "0x53",
+    "hash": "0x29d58008edd223acc69248727e813999fdeddf8cba6a4dfeda77b92496e5fd40",
+    "chainId": "688689",
+    "nonce": "2",
+    "maxPriorityFeePerGas": "0",
+    "maxFeePerGas": "10000000000",
+    "gasLimit": "76246",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "value": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "accessList": [],
+    "payer": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+    "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "sender": "0xa03edd838dF9a03969F7ce31fDbf1431fBaaF8ae",
+    "upfrontMaxCostWei": "762460000000000"
+  },
+  "before": {
+    "block": "0x20d7692",
+    "senderBalanceWei": "19949880000000000",
+    "lockedBalanceWei": "204999950166000000000",
+    "paused": false,
+    "capabilities": {
+      "execution": {
+        "budgetWei": "19237540000000000",
+        "calls": "9",
+        "exists": true,
+        "revoked": false
+      },
+      "maintenance": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "standard": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "unauthorizedC": {
+        "budgetWei": "0",
+        "calls": "0",
+        "exists": false,
+        "revoked": false
+      }
+    }
+  },
+  "preview": {
+    "decision": "4",
+    "reason": "InvalidCapability",
+    "capabilityId": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "reservedWei": "0"
+  }
+}

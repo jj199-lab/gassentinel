@@ -1,0 +1,46 @@
+{
+  "scenario": "GS-01",
+  "description": "Authorized exact intent",
+  "mode": "--dry-run",
+  "transactionHash": "0xa01f9830f6f460226039aaff809cb74a8b113106193fb1b675b526a5d3146cd8",
+  "decoded": {
+    "type": "0x53",
+    "hash": "0xa01f9830f6f460226039aaff809cb74a8b113106193fb1b675b526a5d3146cd8",
+    "chainId": "688689",
+    "nonce": "4",
+    "maxPriorityFeePerGas": "0",
+    "maxFeePerGas": "10000000000",
+    "gasLimit": "76246",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "value": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "accessList": [],
+    "payer": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+    "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "sender": "0x7772402c42eA1c02153190A4d448De031056DCD1",
+    "upfrontMaxCostWei": "762460000000000"
+  },
+  "gas": {
+    "estimatedGas": "63538",
+    "gasLimit": "76246",
+    "maxFeePerGas": "10000000000",
+    "priorityFee": "0",
+    "baseFee": "1000000000",
+    "networkGasPrice": "10000000000",
+    "reserveWei": "762460000000000",
+    "estimationError": null
+  },
+  "preview": {
+    "decision": "0",
+    "capabilityId": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "reserveWei": "762460000000000"
+  },
+  "before": {
+    "block": "0x20d715b",
+    "senderBalanceWei": "19921651000000000",
+    "lockedBalanceWei": "205000000000000000000",
+    "remainingBudgetWei": "20000000000000000",
+    "remainingCalls": "10",
+    "paused": false
+  }
+}

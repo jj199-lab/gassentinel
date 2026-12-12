@@ -1,0 +1,162 @@
+=== GAS SIZING ===
+{
+  "estimatedGas": null,
+  "gasLimit": "150000",
+  "maxFeePerGas": "10000000000",
+  "priorityFee": "0",
+  "baseFee": "1000000000",
+  "networkGasPrice": "10000000000",
+  "reserveWei": "1500000000000000",
+  "estimationError": {
+    "code": "CALL_EXCEPTION",
+    "message": "execution reverted (unknown custom error)"
+  }
+}
+=== ON-CHAIN POLICY PREVIEW ===
+{
+  "decision": "0",
+  "reason": "Approved",
+  "capabilityId": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+  "reserveWei": "1500000000000000",
+  "reservePros": "0.0015"
+}
+=== VERIFIED NATIVE ENVELOPE ===
+{
+  "type": "0x53",
+  "hash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+  "chainId": "688689",
+  "nonce": "13",
+  "maxPriorityFeePerGas": "0",
+  "maxFeePerGas": "10000000000",
+  "gasLimit": "150000",
+  "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+  "value": "0",
+  "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+  "accessList": [],
+  "payer": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+  "payerData": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+  "sender": "0xE20fF81C325Fe41b3bf2bfa5C0dAF2235A436738",
+  "upfrontMaxCostWei": "1500000000000000"
+}
+Submitting: 0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f
+=== GS-07 RECONCILIATION ===
+{
+  "scenario": "GS-07",
+  "description": "Approved sponsorship with application revert",
+  "mode": "--broadcast",
+  "transactionHash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+  "decoded": {
+    "type": "0x53",
+    "hash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+    "chainId": "688689",
+    "nonce": "13",
+    "maxPriorityFeePerGas": "0",
+    "maxFeePerGas": "10000000000",
+    "gasLimit": "150000",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "value": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+    "accessList": [],
+    "payer": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+    "payerData": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+    "sender": "0xE20fF81C325Fe41b3bf2bfa5C0dAF2235A436738",
+    "upfrontMaxCostWei": "1500000000000000"
+  },
+  "gas": {
+    "estimatedGas": null,
+    "gasLimit": "150000",
+    "maxFeePerGas": "10000000000",
+    "priorityFee": "0",
+    "baseFee": "1000000000",
+    "networkGasPrice": "10000000000",
+    "reserveWei": "1500000000000000",
+    "estimationError": {
+      "code": "CALL_EXCEPTION",
+      "message": "execution reverted (unknown custom error)"
+    }
+  },
+  "preview": {
+    "decision": "0",
+    "capabilityId": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+    "reserveWei": "1500000000000000"
+  },
+  "before": {
+    "block": "0x20e9014",
+    "senderBalanceWei": "17613976000000000",
+    "lockedBalanceWei": "204999950166000000000",
+    "remainingBudgetWei": "10000000000000000",
+    "remainingCalls": "5",
+    "paused": false
+  },
+  "receipt": {
+    "blockHash": "0x5b2fd269aabbb1968c37cb10a4eb631f48a18951af0e3dafa5ba73219b95b404",
+    "blockNumber": "0x20e9018",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0xc12b",
+    "effectiveGasPrice": "0x3b9aca00",
+    "from": "0xe20ff81c325fe41b3bf2bfa5c0daf2235a436738",
+    "gasUsed": "0xc12b",
+    "logs": [
+      {
+        "address": "0xef08f0f7da43fbf1d03aa6451222540ce2148925",
+        "blockHash": "0x5b2fd269aabbb1968c37cb10a4eb631f48a18951af0e3dafa5ba73219b95b404",
+        "blockNumber": "0x20e9018",
+        "blockTimestamp": "0x6b1d87a7",
+        "data": "0x000000000000000000000000000000000000000000000000000000000000000d0000000000000000000000000000000000000000000000000005543df729c000000000000000000000000000000000000000000000000000001e32b4789740000000000000000000000000000000000000000000000000000000000000000004",
+        "logIndex": "0x0",
+        "removed": false,
+        "topics": [
+          "0x7f6a856b691ea8b8b6b2850604f7bea2a0d74adbe247c85d43421f0b96362cdc",
+          "0x000000000000000000000000e20ff81c325fe41b3bf2bfa5c0daf2235a436738",
+          "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1"
+        ],
+        "transactionHash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+        "transactionIndex": "0x0"
+      }
+    ],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000010000000000000000020000000000000000000000000000000000000000200000000000000000000000000000000000000000000000001000000000000020000000000008000080000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000204000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xef08f0f7da43fbf1d03aa6451222540ce2148925",
+    "status": "0x0",
+    "to": "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+    "transactionHash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+    "transactionIndex": "0x0",
+    "type": "0x53"
+  },
+  "after": {
+    "block": "0x20e9018",
+    "senderBalanceWei": "17613976000000000",
+    "lockedBalanceWei": "204999900715000000000",
+    "remainingBudgetWei": "8500000000000000",
+    "remainingCalls": "4",
+    "paused": false
+  },
+  "reservationEvents": [
+    {
+      "sender": "0xE20fF81C325Fe41b3bf2bfa5C0dAF2235A436738",
+      "capabilityId": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+      "nonce": "13",
+      "reservedWei": "1500000000000000",
+      "remainingBudget": "8500000000000000",
+      "remainingCalls": "4"
+    }
+  ],
+  "reconciliation": {
+    "actualFeeWei": "49451000000000",
+    "senderDebitWei": "0",
+    "vaultDebitWei": "49451000000000",
+    "budgetDebitWei": "1500000000000000",
+    "callDebit": "1",
+    "reservationMinusFeeWei": "1450549000000000"
+  },
+  "checks": {
+    "nativeType": true,
+    "applicationReverted": true,
+    "senderPaidZero": true,
+    "vaultPaidExactFee": true,
+    "capabilityReservationMatched": true,
+    "callAllowanceConsumed": true,
+    "reservationEventMatched": true
+  },
+  "passed": true
+}
+GS-07 PASSED

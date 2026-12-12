@@ -1,0 +1,49 @@
+{
+  "scenario": "GS-07",
+  "description": "Approved sponsorship with application revert",
+  "mode": "--dry-run",
+  "transactionHash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+  "decoded": {
+    "type": "0x53",
+    "hash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+    "chainId": "688689",
+    "nonce": "13",
+    "maxPriorityFeePerGas": "0",
+    "maxFeePerGas": "10000000000",
+    "gasLimit": "150000",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "value": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+    "accessList": [],
+    "payer": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+    "payerData": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+    "sender": "0xE20fF81C325Fe41b3bf2bfa5C0dAF2235A436738",
+    "upfrontMaxCostWei": "1500000000000000"
+  },
+  "gas": {
+    "estimatedGas": null,
+    "gasLimit": "150000",
+    "maxFeePerGas": "10000000000",
+    "priorityFee": "0",
+    "baseFee": "1000000000",
+    "networkGasPrice": "10000000000",
+    "reserveWei": "1500000000000000",
+    "estimationError": {
+      "code": "CALL_EXCEPTION",
+      "message": "execution reverted (unknown custom error)"
+    }
+  },
+  "preview": {
+    "decision": "0",
+    "capabilityId": "0xa3fb30056d2c05f0b310151a52bfffabfc375a5f39efdcc17184b34cb3f5d9e1",
+    "reserveWei": "1500000000000000"
+  },
+  "before": {
+    "block": "0x20e8f55",
+    "senderBalanceWei": "17613976000000000",
+    "lockedBalanceWei": "204999950166000000000",
+    "remainingBudgetWei": "10000000000000000",
+    "remainingCalls": "5",
+    "paused": false
+  }
+}

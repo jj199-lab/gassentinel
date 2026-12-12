@@ -172,6 +172,71 @@ async function main() {
   const config = await loadKitConfig();
   rpc = createAtlanticRpc(config);
 
+  const retryableMethods = new Set([
+    'eth_chainId',
+    'eth_blockNumber',
+    'eth_call',
+    'eth_getBalance',
+    'eth_getTransactionCount',
+    'eth_getTransactionReceipt',
+    'eth_getTransactionByHash',
+    'eth_getBlockByNumber',
+    'eth_gasPrice'
+  ]);
+
+  let client = rpc;
+
+  rpc = {
+    async call(method, params = []) {
+      if (!retryableMethods.has(method)) {
+        return client.call(method, params);
+      }
+
+      for (let attempt = 1; attempt <= 4; attempt++) {
+        try {
+          return await client.call(method, params);
+        } catch (err) {
+          const retryable =
+            /timeout|429|502|503|504|network|socket|ECONNRESET|ETIMEDOUT/i
+              .test(String(err.code) + ' ' + String(err.message));
+
+          if (!retryable || attempt === 4) {
+            throw err;
+          }
+
+          console.warn(
+            `[RPC RETRY] ${method} attempt ${attempt}/4`
+          );
+
+          client.destroy();
+
+          await sleep(1000 * 2 ** (attempt - 1));
+
+          client = createAtlanticRpc(config);
+        }
+      }
+    },
+
+    async checkPendingCap(address) {
+      const latest = BigInt(await this.call(
+        'eth_getTransactionCount', [address, 'latest']
+      ));
+
+      const pending = BigInt(await this.call(
+        'eth_getTransactionCount', [address, 'pending']
+      ));
+
+      return {
+        latestNonce: latest,
+        pendingNonce: pending
+      };
+    },
+
+    destroy() {
+      client.destroy();
+    }
+  };
+
   const { wallet } = loadAccountWallet(scenario.slot);
 
   check(

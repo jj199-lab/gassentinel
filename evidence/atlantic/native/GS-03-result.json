@@ -1,0 +1,129 @@
+{
+  "id": "GS-03",
+  "name": "Unauthorized sender capability reuse",
+  "mode": "--broadcast",
+  "transactionHash": "0x29d58008edd223acc69248727e813999fdeddf8cba6a4dfeda77b92496e5fd40",
+  "decoded": {
+    "type": "0x53",
+    "hash": "0x29d58008edd223acc69248727e813999fdeddf8cba6a4dfeda77b92496e5fd40",
+    "chainId": "688689",
+    "nonce": "2",
+    "maxPriorityFeePerGas": "0",
+    "maxFeePerGas": "10000000000",
+    "gasLimit": "76246",
+    "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+    "value": "0",
+    "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+    "accessList": [],
+    "payer": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+    "payerData": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "sender": "0xa03edd838dF9a03969F7ce31fDbf1431fBaaF8ae",
+    "upfrontMaxCostWei": "762460000000000"
+  },
+  "before": {
+    "block": "0x20e8eea",
+    "senderBalanceWei": "19949880000000000",
+    "lockedBalanceWei": "204999950166000000000",
+    "paused": false,
+    "capabilities": {
+      "execution": {
+        "budgetWei": "19237540000000000",
+        "calls": "9",
+        "exists": true,
+        "revoked": false
+      },
+      "maintenance": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "standard": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "unauthorizedC": {
+        "budgetWei": "0",
+        "calls": "0",
+        "exists": false,
+        "revoked": false
+      }
+    }
+  },
+  "preview": {
+    "decision": "4",
+    "reason": "InvalidCapability",
+    "capabilityId": "0x0956b88ef80f2fab72047acc5946af8971ca7f4afbfd6aaed90a77e7ebaacdb1",
+    "reservedWei": "0"
+  },
+  "outcome": "INCLUDED",
+  "receipt": {
+    "blockHash": "0x6f0cb5ae0064af2663a3eff4a2f2b1316b657a81474dae6d40d927d25d25a754",
+    "blockNumber": "0x20e8ef7",
+    "contractAddress": null,
+    "cumulativeGasUsed": "0x6b9c",
+    "effectiveGasPrice": "0x3b9aca00",
+    "from": "0xa03edd838df9a03969f7ce31fdbf1431fbaaf8ae",
+    "gasUsed": "0x6b9c",
+    "logs": [],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "payer": "0xef08f0f7da43fbf1d03aa6451222540ce2148925",
+    "status": "0x0",
+    "to": "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+    "transactionHash": "0x29d58008edd223acc69248727e813999fdeddf8cba6a4dfeda77b92496e5fd40",
+    "transactionIndex": "0x0",
+    "type": "0x53"
+  },
+  "after": {
+    "block": "0x20e8ef7",
+    "senderBalanceWei": "19922332000000000",
+    "lockedBalanceWei": "204999950166000000000",
+    "paused": false,
+    "capabilities": {
+      "execution": {
+        "budgetWei": "19237540000000000",
+        "calls": "9",
+        "exists": true,
+        "revoked": false
+      },
+      "maintenance": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "standard": {
+        "budgetWei": "10000000000000000",
+        "calls": "5",
+        "exists": true,
+        "revoked": false
+      },
+      "unauthorizedC": {
+        "budgetWei": "0",
+        "calls": "0",
+        "exists": false,
+        "revoked": false
+      }
+    }
+  },
+  "reconciliation": {
+    "actualFeeWei": "27548000000000",
+    "senderDebitWei": "27548000000000",
+    "vaultDebitWei": "0",
+    "reservationEventCount": 0
+  },
+  "checks": {
+    "nativeType": true,
+    "transactionHashMatched": true,
+    "senderMatched": true,
+    "targetMatched": true,
+    "executionReverted": true,
+    "senderPaidActualFee": true,
+    "vaultUnchanged": true,
+    "allCapabilitiesUnchanged": true,
+    "noReservationEvent": true
+  },
+  "passed": true
+}

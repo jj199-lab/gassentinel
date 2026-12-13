@@ -1,0 +1,27 @@
+No files changed, compilation skipped
+
+Ran 16 tests for test/GasSentinelVault.t.sol:GasSentinelVaultTest
+[PASS] testCannotResumeDuringPendingExit() (gas: 143355)
+[PASS] testClaimAfterDelay() (gas: 155508)
+[PASS] testFullRecoveryLifecycle() (gas: 215314)
+[PASS] testPendingExitClearedAfterClaim() (gas: 166928)
+[PASS] testPrematureClaimBlocked() (gas: 140014)
+[PASS] testPrematureClaimPreservesPendingExit() (gas: 150513)
+[PASS] testRecoveryCannotExceedBalance() (gas: 83404)
+[PASS] testRecoveryRevertPreservesFunds() (gas: 203613)
+[PASS] testRecoveryWhileActiveBlocked() (gas: 52655)
+[PASS] testResumeAfterCompletedExit() (gas: 175967)
+[PASS] testUnauthorizedClaimBlocked() (gas: 32119)
+[PASS] testUnauthorizedExitBlocked() (gas: 31989)
+[PASS] testUnauthorizedGasPriceChangeBlocked() (gas: 32215)
+[PASS] testUnauthorizedRecoveryBlocked() (gas: 77012)
+[PASS] testVaultExitPausesPolicy() (gas: 117428)
+[PASS] testVaultFunding() (gas: 18215)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 7.20ms (5.64ms CPU time)
+
+Ran 2 tests for test/GasSentinelReentrancy.t.sol:GasSentinelReentrancyTest
+[PASS] testLifecycleGuardResetsAfterRecovery() (gas: 106628)
+[PASS] testReentrantRecoveryBlocked() (gas: 93090)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 7.58ms (540.91µs CPU time)
+
+Ran 2 test suites in 16.09ms (14.78ms CPU time): 18 tests passed, 0 failed, 0 skipped (18 total tests)

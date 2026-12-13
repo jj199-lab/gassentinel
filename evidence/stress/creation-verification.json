@@ -1,0 +1,13 @@
+{
+  "contract": "GasSentinel",
+  "chainId": 688689,
+  "transactionHash": "0x1f7f1bbd87011e375de1a0a11ab5a81e869c7d8e8bde859c84a4e4391e32c61b",
+  "deploymentBlock": 34384578,
+  "deployer": "0xe20ff81c325fe41b3bf2bfa5c0daf2235a436738",
+  "creationBytecodeBytes": 8002,
+  "constructorArgumentBytes": 64,
+  "deploymentInputBytes": 8066,
+  "expectedInputSha256": "4cd1afeb56eeb0e892f3025dceb5102b70ed14553cb4161e416848d8bf7b22ed",
+  "deploymentInputSha256": "4cd1afeb56eeb0e892f3025dceb5102b70ed14553cb4161e416848d8bf7b22ed",
+  "exactCreationInputMatch": true
+}

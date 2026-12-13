@@ -1,0 +1,53 @@
+No files changed, compilation skipped
+
+╭---------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract            | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++=======================================================================================================+
+| GasSentinel         | 7,660            | 8,002             | 16,916             | 41,150              |
+|---------------------+------------------+-------------------+--------------------+---------------------|
+| MockSponsorRegistry | 1,346            | 1,375             | 23,230             | 47,777              |
+|---------------------+------------------+-------------------+--------------------+---------------------|
+| ReentrantOwner      | 1,061            | 1,485             | 23,515             | 47,667              |
+|---------------------+------------------+-------------------+--------------------+---------------------|
+| RejectFunds         | 125              | 152               | 24,451             | 49,000              |
+╰---------------------+------------------+-------------------+--------------------+---------------------╯
+
+warning[reentrancy-no-eth]: external call can be reentered before `lifecycleEntered` is updated
+    ╭▸ src/GasSentinel.sol:187:9
+    │
+187 │         registry.setMaxGasPrice(priceWei);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `lifecycleEntered` is updated
+    ╭▸ src/GasSentinel.sol:212:9
+    │
+212 │         registry.withdraw(amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `lifecycleEntered` is updated
+    ╭▸ src/GasSentinel.sol:220:9
+    │
+220 │         registry.claim();
+    │         ━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/GasSentinel.sol:224:9
+    │
+224 │         emit VaultExitClaimed(address(this).balance - beforeBalance);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `lifecycleEntered` is updated
+    ╭▸ src/GasSentinel.sol:234:27
+    │
+234 │         (bool success,) = recipient.call{value: amount}("");
+    │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth

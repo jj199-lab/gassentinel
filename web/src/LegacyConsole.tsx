@@ -136,11 +136,12 @@ function App() {
           <div>
             <strong>Unable to refresh live network state</strong>
             <p>{error}</p>
-            {snapshot && <p>Displayed data is stale.</p>}
+            {snapshot && <p>Displayed data is historical, not current network state.</p>}
           </div>
         </section>
       )}
 
+      <section className="snapshot-note" aria-label="Snapshot provenance"><strong>Block {snapshot.blockNumber.toString()}</strong> · {snapshot.updatedAt}<p>{loading ? "Refreshing recorded or cached state." : error ? "Last available snapshot; RPC unavailable." : "Read completed; values may change after this block."}</p></section>
       <section className="metrics" aria-label="Sponsor state" aria-busy={loading}>
         <p className="snapshot-note" role="status">{loading ? "Refreshing — displaying previous recorded data." : error ? "Historical snapshot — live RPC unavailable." : live ? "Live read completed at the block below." : "Recorded snapshot."}</p>
         <article>
@@ -176,7 +177,7 @@ function App() {
             {snapshot ?
               formatEther(snapshot.lockedBalance) : '—'}
           </strong>
-          <small>PROS · Registry balance</small>
+          <small>PROS · Remaining locked funding (not revenue)</small>
         </article>
       </section>
 

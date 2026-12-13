@@ -1,0 +1,17 @@
+=== REPRODUCIBILITY METADATA ===
+Sun Dec 13 14:42:58 UTC 2026
+400911894651cb863f033a1422fcf5967f73c4fd
+=== FOUNDRY VERSION ===
+forge Version: 1.8.7
+Commit SHA: 985eeea031d79922cd654d4e94e6c3701e1c7d73
+Build Timestamp: 2026-10-29T15:16:03.088196310Z (1793286963)
+Build Profile: dist
+=== SOURCE CHECKSUM ===
+134705dcfca67b1060ac839ed0d8f0395a43abd7e4b7a19b4ff3cdf38c117364  src/GasSentinel.sol
+=== TEST FILE CHECKSUMS ===
+20b683b6c3ea3645f741a8589b623d8d20d774cfce43f0c35e1174d01e4b0c3f  test/GasSentinel.t.sol
+03603666c4e353f2935b80922ae421bd58d65dbeaf9ca8477daa36f32f740bb9  test/GasSentinelInvariant.t.sol
+0fde05487ab9572ed784cf4aa02c428f254fc01b7a6eddf5e91d47ac0a0c878c  test/GasSentinelReentrancy.t.sol
+5f8e2e2d2844e7b1299cb6d19c8757c4d1fae921e0841dd050ead53cccd18e88  test/GasSentinelVault.t.sol
+=== COVERAGE CHECKSUM ===
+d5f011bfa6c7b7e3388cbb4cf002f869f8eb8175b2e5a2ae673f2834ad0a57ea  evidence/stress/production-coverage.lcov

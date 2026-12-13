@@ -1,0 +1,182 @@
+No files changed, compilation skipped
+
+Ran 2 tests for test/GasSentinelReentrancy.t.sol:GasSentinelReentrancyTest
+[PASS] testLifecycleGuardResetsAfterRecovery() (gas: 106628)
+[PASS] testReentrantRecoveryBlocked() (gas: 93090)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 123.64ms (444.28µs CPU time)
+
+Ran 16 tests for test/GasSentinelVault.t.sol:GasSentinelVaultTest
+[PASS] testCannotResumeDuringPendingExit() (gas: 143355)
+[PASS] testClaimAfterDelay() (gas: 155508)
+[PASS] testFullRecoveryLifecycle() (gas: 215314)
+[PASS] testPendingExitClearedAfterClaim() (gas: 166928)
+[PASS] testPrematureClaimBlocked() (gas: 140014)
+[PASS] testPrematureClaimPreservesPendingExit() (gas: 150513)
+[PASS] testRecoveryCannotExceedBalance() (gas: 83404)
+[PASS] testRecoveryRevertPreservesFunds() (gas: 203613)
+[PASS] testRecoveryWhileActiveBlocked() (gas: 52655)
+[PASS] testResumeAfterCompletedExit() (gas: 175967)
+[PASS] testUnauthorizedClaimBlocked() (gas: 32119)
+[PASS] testUnauthorizedExitBlocked() (gas: 31989)
+[PASS] testUnauthorizedGasPriceChangeBlocked() (gas: 32215)
+[PASS] testUnauthorizedRecoveryBlocked() (gas: 77012)
+[PASS] testVaultExitPausesPolicy() (gas: 117428)
+[PASS] testVaultFunding() (gas: 18215)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 123.83ms (2.34ms CPU time)
+
+Ran 31 tests for test/GasSentinel.t.sol:GasSentinelTest
+[PASS] testAuthorizedExecution() (gas: 103289)
+[PASS] testBudgetExhaustion() (gas: 253727)
+[PASS] testCallLimitExhaustion() (gas: 674912)
+[PASS] testCapabilityIsolation() (gas: 84653)
+[PASS] testDirectInvocationCannotDebitVictim() (gas: 80760)
+[PASS] testDirectInvocationIsSelfScoped() (gas: 123891)
+[PASS] testExactIntentApproved() (gas: 121584)
+[PASS] testExactIntentWrongArgumentBlocked() (gas: 118239)
+[PASS] testExcessiveFeeBlocked() (gas: 70541)
+[PASS] testExcessiveGasBlocked() (gas: 70375)
+[PASS] testFuzzExactIntent(uint256) (runs: 1000, μ: 106743, ~: 106432)
+[PASS] testFuzzGasLimitBoundary(uint64) (runs: 1000, μ: 117139, ~: 111655)
+[PASS] testFuzzUnauthorizedSender(address) (runs: 1000, μ: 58873, ~: 58873)
+[PASS] testGrantCannotResetBudget() (gas: 98764)
+[PASS] testIdentityIsolation() (gas: 84652)
+[PASS] testIntentRestrictionCannotBeReplaced() (gas: 92480)
+[PASS] testIntentRestrictionIsCapabilityLocal() (gas: 102568)
+[PASS] testMalformedCalldataBlocked() (gas: 64764)
+[PASS] testMalformedPayerDataBlocked() (gas: 58280)
+[PASS] testMultiCallBlocked() (gas: 63581)
+[PASS] testNonZeroValueBlocked() (gas: 64279)
+[PASS] testPause() (gas: 103866)
+[PASS] testPreviewDoesNotConsumeBudget() (gas: 54863)
+[PASS] testRevocation() (gas: 136500)
+[PASS] testSenderSpoofBlocked() (gas: 60202)
+[PASS] testUnauthorizedAccountBlocked() (gas: 63051)
+[PASS] testUnauthorizedGrantBlocked() (gas: 41086)
+[PASS] testUnauthorizedIntentRestrictionBlocked() (gas: 37705)
+[PASS] testWrongChainBlocked() (gas: 58097)
+[PASS] testWrongSelectorBlocked() (gas: 67968)
+[PASS] testWrongTargetBlocked() (gas: 64256)
+Suite result: ok. 31 passed; 0 failed; 0 skipped; finished in 124.59ms (356.17ms CPU time)
+
+Ran 1 test for test/GasSentinelInvariant.t.sol:GasSentinelInvariantTest
+[PASS]
+GasSentinelInvariantTest invariants:
+[PASS] invariant_AtomicAccounting
+[PASS] invariant_BudgetConservation
+[PASS] invariant_CrossCapabilityIsolation
+[PASS] invariant_DecisionConsistency
+[PASS] invariant_UnauthorizedAccountHasNoBudget
+ GasSentinelInvariantTest invariants (runs: 256, calls: 16384, reverts: 0)
+
+╭-----------------+----------+-------+---------+----------╮
+| Contract        | Selector | Calls | Reverts | Discards |
++=========================================================+
+| SentinelHandler | exercise | 16384 | 0       | 0        |
+╰-----------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 12.33s (12.32s CPU time)
+
+╭------------------------------------------+-----------------+--------+--------+--------+---------╮
+| src/GasSentinel.sol:GasSentinel Contract |                 |        |        |        |         |
++=================================================================================================+
+| Deployment Cost                          | Deployment Size |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                        0 |            8066 |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                          |                 |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                            | Min             | Avg    | Median | Max    | # Calls |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| claimVaultExit                           |           21377 |  43417 |  53589 |  53589 |       7 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| fundAndLock                              |           78123 |  78123 |  78123 |  78123 |      16 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| getCapability                            |           10113 |  10113 |  10113 |  10113 |   99750 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| grantCapability                          |           23811 | 116343 | 118205 | 118217 |     100 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| lockedBalance                            |            5735 |   5735 |   5735 |   5735 |       2 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| paused                                   |            2375 |   2375 |   2375 |   2375 |       5 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| preview                                  |           17908 |  17908 |  17908 |  17908 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| recoverUnlockedFunds                     |           21922 |  39033 |  38549 |  63284 |       5 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| requestVaultExit                         |           21312 |  88826 |  97266 |  97266 |       9 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| requiredCalldataHash                     |            2691 |   2691 |   2691 |   2691 |       2 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| restrictIntent                           |           22754 |  49285 |  49471 |  49471 |     263 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| revokeCapability                         |           28990 |  28990 |  28990 |  28990 |       1 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| setPaused                                |           26917 |  39472 |  45382 |  45382 |       6 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| setVaultMaxGasPrice                      |           21584 |  66495 |  69302 |  69302 |      17 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| vaultExitPending                         |            2386 |   2386 |   2386 |   2386 |       4 |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| willPay                                  |           26881 |  35938 |  30036 |  52001 |   17255 |
+╰------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+╭----------------------------------------------------------+-----------------+--------+--------+--------+---------╮
+| test/GasSentinelInvariant.t.sol:SentinelHandler Contract |                 |        |        |        |         |
++=================================================================================================================+
+| Deployment Cost                                          | Deployment Size |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                  1950333 |            8811 |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                                          |                 |        |        |        |         |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                                            | Min             | Avg    | Median | Max    | # Calls |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| accountingViolation                                      |            2345 |   2345 |   2345 |   2345 |       1 |
+|----------------------------------------------------------+-----------------+--------+--------+--------+---------|
+| exercise                                                 |          128773 | 145919 | 135887 | 218488 |   16449 |
+╰----------------------------------------------------------+-----------------+--------+--------+--------+---------╯
+
+╭----------------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| test/GasSentinelReentrancy.t.sol:ReentrantOwner Contract |                 |       |        |       |         |
++===============================================================================================================+
+| Deployment Cost                                          | Deployment Size |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                   291028 |            1485 |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                          |                 |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                            | Min             | Avg   | Median | Max   | # Calls |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| attempted                                                |            2341 |  2341 |   2341 |  2341 |       1 |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| executeRecovery                                          |           40895 | 55728 |  63145 | 63145 |       3 |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| pause                                                    |           48274 | 48274 |  48274 | 48274 |       2 |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| reentrySucceeded                                         |            2308 |  2308 |   2308 |  2308 |       1 |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| rejectionSelector                                        |            2403 |  2403 |   2403 |  2403 |       1 |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| sentinel                                                 |             303 |   303 |    303 |   303 |       2 |
+╰----------------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭----------------------------------------------------------+-----------------+------+--------+------+---------╮
+| test/GasSentinelVault.t.sol:MockSponsorRegistry Contract |                 |      |        |      |         |
++=============================================================================================================+
+| Deployment Cost                                          | Deployment Size |      |        |      |         |
+|----------------------------------------------------------+-----------------+------+--------+------+---------|
+|                                                   344308 |            1375 |      |        |      |         |
+|----------------------------------------------------------+-----------------+------+--------+------+---------|
+|                                                          |                 |      |        |      |         |
+|----------------------------------------------------------+-----------------+------+--------+------+---------|
+| Function Name                                            | Min             | Avg  | Median | Max  | # Calls |
+|----------------------------------------------------------+-----------------+------+--------+------+---------|
+| lockedBalanceOf                                          |            2551 | 2551 |   2551 | 2551 |      10 |
+|----------------------------------------------------------+-----------------+------+--------+------+---------|
+| maxGasPriceOf                                            |            2547 | 2547 |   2547 | 2547 |       1 |
+|----------------------------------------------------------+-----------------+------+--------+------+---------|
+| withdrawalOf                                             |            4610 | 4610 |   4610 | 4610 |       1 |
+╰----------------------------------------------------------+-----------------+------+--------+------+---------╯
+
+
+Ran 4 test suites in 12.44s (12.70s CPU time): 50 tests passed, 0 failed, 0 skipped (50 total tests)

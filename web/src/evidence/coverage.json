@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Lines",
+    "percent": 99.15,
+    "count": "116/117"
+  },
+  {
+    "label": "Statements",
+    "percent": 94.59,
+    "count": "140/148"
+  },
+  {
+    "label": "Branches",
+    "percent": 75.0,
+    "count": "24/32"
+  },
+  {
+    "label": "Functions",
+    "percent": 100.0,
+    "count": "18/18"
+  }
+]

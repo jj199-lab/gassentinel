@@ -1,0 +1,13 @@
+{
+  "runtimeBytes": 7660,
+  "immutableGroups": 3,
+  "immutableReferences": 19,
+  "immutableValuesVerified": [
+    "expectedChainId",
+    "owner",
+    "registry"
+  ],
+  "reconstructedRuntimeSha256": "f0e4495024c9e4f2b3a0347125853e8e4d87e44a3302114a5eb83c64ed252844",
+  "deployedRuntimeSha256": "f0e4495024c9e4f2b3a0347125853e8e4d87e44a3302114a5eb83c64ed252844",
+  "exactRuntimeMatch": true
+}

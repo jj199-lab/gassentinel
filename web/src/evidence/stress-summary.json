@@ -1,0 +1,107 @@
+{
+  "distinctRegressionTests": 50,
+  "campaignCount": 4,
+  "campaigns": [
+    {
+      "file": "extended-regression.txt",
+      "sha256": "c5d3b0cd58188f433c47691234cf4f99894c2d4c82e7b11c52d0096f550cb594",
+      "testsPassed": 50,
+      "testsFailed": 0,
+      "fuzzProperties": [
+        {
+          "name": "testFuzzExactIntent",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzGasLimitBoundary",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzUnauthorizedSender",
+          "runs": 10000
+        }
+      ],
+      "fuzzIterations": 30000,
+      "invariantRuns": 1024,
+      "invariantCalls": 131072,
+      "invariantReverts": 0
+    },
+    {
+      "file": "regression-seed-42.txt",
+      "sha256": "0a73a712d0287de03846b206717f0d4931975c466703a438d4f0461e3df1cdf0",
+      "testsPassed": 50,
+      "testsFailed": 0,
+      "fuzzProperties": [
+        {
+          "name": "testFuzzExactIntent",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzGasLimitBoundary",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzUnauthorizedSender",
+          "runs": 10000
+        }
+      ],
+      "fuzzIterations": 30000,
+      "invariantRuns": 1024,
+      "invariantCalls": 131072,
+      "invariantReverts": 0
+    },
+    {
+      "file": "regression-seed-1337.txt",
+      "sha256": "51a6531feaa0bf24c4d61649e3c29dc7087769ba72cfaf067c65e2102a1f3029",
+      "testsPassed": 50,
+      "testsFailed": 0,
+      "fuzzProperties": [
+        {
+          "name": "testFuzzExactIntent",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzGasLimitBoundary",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzUnauthorizedSender",
+          "runs": 10000
+        }
+      ],
+      "fuzzIterations": 30000,
+      "invariantRuns": 1024,
+      "invariantCalls": 131072,
+      "invariantReverts": 0
+    },
+    {
+      "file": "regression-seed-2026.txt",
+      "sha256": "0d7fcd5ce203d8c73bbc3d2bf8db92d8d2774224b3b96f2e0a38fd1e034bff66",
+      "testsPassed": 50,
+      "testsFailed": 0,
+      "fuzzProperties": [
+        {
+          "name": "testFuzzExactIntent",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzGasLimitBoundary",
+          "runs": 10000
+        },
+        {
+          "name": "testFuzzUnauthorizedSender",
+          "runs": 10000
+        }
+      ],
+      "fuzzIterations": 30000,
+      "invariantRuns": 1024,
+      "invariantCalls": 131072,
+      "invariantReverts": 0
+    }
+  ],
+  "totalTestExecutions": 200,
+  "totalFuzzIterations": 120000,
+  "totalInvariantRuns": 4096,
+  "totalInvariantCalls": 524288,
+  "totalInvariantReverts": 0
+}

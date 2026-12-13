@@ -71,8 +71,17 @@ byte for byte.
 
 Public source verification succeeded on PharosScan.
 
-Independent local runtime equivalence remains
-a separate verification objective.
+Exact local runtime equivalence has been verified
+across all 7660 bytes, including 19 immutable references.
+
+The final targeted lifecycle regression passed
+18 of 18 tests.
+
+Verification evidence:
+evidence/stress/runtime-verification.json
+
+The v0.3.0 contract is frozen for the competition,
+subject to the documented residual limitations.
 
 ## Residual limitations
 

@@ -1,0 +1,9 @@
+{
+  "contract": "GasSentinel",
+  "chainId": 688689,
+  "address": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+  "runtimeBytes": 7660,
+  "runtimeSha256": "f0e4495024c9e4f2b3a0347125853e8e4d87e44a3302114a5eb83c64ed252844",
+  "runtimeSizeMatched": true,
+  "exactBytecodeEquivalenceVerified": false
+}

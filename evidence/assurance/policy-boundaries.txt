@@ -1,0 +1,10 @@
+No files changed, compilation skipped
+
+Ran 4 tests for test/GasSentinel.t.sol:GasSentinelTest
+[PASS] testBudgetExhaustion() (gas: 253727)
+[PASS] testCallLimitExhaustion() (gas: 674912)
+[PASS] testPause() (gas: 103866)
+[PASS] testRevocation() (gas: 136500)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 12.21ms (8.80ms CPU time)
+
+Ran 1 test suite in 47.86ms (12.21ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

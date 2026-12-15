@@ -3,9 +3,19 @@ import './studio.css'
 
 const source=(path:string)=>manifest.repository+'/blob/'+manifest.sourceCommit+'/'+path
 const explorer='https://atlantic.pharosscan.xyz'
+function downloadManifest(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)+'\n'],{type:'application/json'}))
+ const a=document.createElement('a')
+ a.href=url
+ a.download='gassentinel-verification-manifest.json'
+ document.body.appendChild(a)
+ a.click()
+ a.remove()
+ window.setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
 export default function Verification(){
  return <main tabIndex={-1} id="gs-content" className="gs-section gs-page gs-verification">
- <header className="studio-heading"><div><h2>Verify the evidence.</h2><p>One reproducible index of the release's recorded artifacts, transaction receipts and source fingerprints.</p></div><a className="gs-btn gs-primary" href="/verification-manifest.json" download="gassentinel-verification-manifest.json">Download manifest <span aria-hidden="true">↓</span></a></header>
+ <header className="studio-heading"><div><h2>Verify the evidence.</h2><p>One reproducible index of the release's recorded artifacts, transaction receipts and source fingerprints.</p></div><button type="button" className="gs-btn gs-primary" onClick={downloadManifest}>Download manifest <span aria-hidden="true">↓</span></button></header>
  <div className="verify-summary"><article><strong>{manifest.artifacts.length}</strong><span>Indexed artifact fingerprints</span></article><article><strong>{manifest.recorded.nativeExperiments}</strong><span>Recorded native results</span></article><article><strong>{manifest.recorded.regressionExecutions}</strong><span>Recorded regression executions</span></article></div>
  <section className="studio-panel"><h3>Independent reproduction</h3><p>Run these read-only or local checks against the pinned public source. No wallet keys or sponsor funds are required.</p><div className="verify-steps">
  <article><h3>1. Rebuild the local test suite</h3><pre>{'git clone https://github.com/jj199-lab/gassentinel.git\ncd gassentinel\ngit checkout '+manifest.sourceCommit+'\nsha256sum -c evidence/stress/release-checksums.txt\nforge test'}</pre><p>Requires Git, Foundry, the pinned Solidity toolchain and dependencies. A new run checks your local build, not native lifecycle behavior.</p></article>

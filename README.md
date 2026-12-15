@@ -8,7 +8,7 @@ Native gas sponsorship with programmable spending boundaries for autonomous agen
 
 [Live application](https://gassentinel.vercel.app) · [Verified contract](https://atlantic.pharosscan.xyz/address/0xef08f0f7da43fbf1d03aa6451222540ce2148925) · [Security assurance](docs/SECURITY_ASSURANCE.md) · [Evidence archive](evidence/)
 
-**Pharos Build Gasless Challenge — Track 1 | Contract v0.3.0 | Frontend V6.1**
+**Pharos Build Gasless Challenge — Track 1 | Contract v0.3.0 | Frontend V7 Studio**
 
 ## The problem
 
@@ -30,6 +30,14 @@ flowchart LR
 3. **Account:** An eligible request consumes its reserved allowance; an ineligible request receives no sponsorship authorization. Refusal does not necessarily prevent the sender from incurring their own network fees.
 
 A fictional example: give an agent a 0.5 PROS gas allowance for a narrowly defined task instead of unrestricted sponsorship. The live Intent Lab illustrates spending boundaries with fictional requests; it is not a transaction broadcaster or a complete contract-equivalent simulator.
+
+## Studio and Verification Center
+
+- [Studio](https://gassentinel.vercel.app/#studio): offline planning with illustrative task and agent labels, exact integer gas-reservation arithmetic, fee-cap sensitivity, call limits and downloadable non-executable policy drafts.
+- [Verification Center](https://gassentinel.vercel.app/#verification): downloadable JSON evidence manifest with pinned source references, transaction hashes and file fingerprints. It indexes historical evidence, not live chain observations.
+- Reproduce the new planning checks with Node 22.18+ (or Node 24): `node --test web/tests/studio.test.mjs`. Rebuild or check the manifest against the archived files using `node web/tests/create-verification-manifest.mjs --check`.
+
+Studio does not broadcast, sign, construct executable calldata or reproduce the full native authorization policy. The existing verified Solidity deployment is unchanged.
 
 ## Evidence at a glance
 
@@ -110,7 +118,7 @@ The public frontend is an inspection and educational interface. It does not hold
 | Deployment block | 34,384,578 |
 | Deployment transaction | [View on PharosScan](https://atlantic.pharosscan.xyz/tx/0x1f7f1bbd87011e375de1a0a11ab5a81e869c7d8e8bde859c84a4e4391e32c61b) |
 | Compiler | Solidity 0.8.24, optimizer 200 runs, Cancun |
-| Frontend release | [`2755f66`](https://github.com/jj199-lab/gassentinel/commit/2755f66) |
+| Frontend release | V7 Studio (see repository history) |
 | Hosting | [gassentinel.vercel.app](https://gassentinel.vercel.app) |
 
 ## Security assurance

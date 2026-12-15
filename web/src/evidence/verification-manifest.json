@@ -1,0 +1,172 @@
+{
+  "schema": "gassentinel.verification-manifest.v1",
+  "scope": "Recorded, not live. No independent security audit or formal proof.",
+  "sourceCommit": "1432ddc3c9cd1d24afac78e7548dd1a38aeebf87",
+  "repository": "https://github.com/jj199-lab/gassentinel",
+  "network": {
+    "name": "Pharos Atlantic testnet",
+    "chainId": 688689,
+    "contract": "0xef08f0f7da43FBF1D03AA6451222540ce2148925",
+    "deploymentTransaction": "0x1f7f1bbd87011e375de1a0a11ab5a81e869c7d8e8bde859c84a4e4391e32c61b"
+  },
+  "recorded": {
+    "regressionExecutions": 200,
+    "fuzzIterations": 120000,
+    "invariantHandlerCalls": 524288,
+    "invariantSequences": 4096,
+    "unexpectedInvariantReverts": 0,
+    "nativeExperiments": 5,
+    "nativeAcceptanceChecks": 40
+  },
+  "deploymentComparisons": {
+    "creationInputBytes": 8066,
+    "creationInputSha256": "4cd1afeb56eeb0e892f3025dceb5102b70ed14553cb4161e416848d8bf7b22ed",
+    "exactCreationInputMatch": true,
+    "runtimeBytes": 7660,
+    "runtimeSha256": "f0e4495024c9e4f2b3a0347125853e8e4d87e44a3302114a5eb83c64ed252844",
+    "immutableReferences": 19,
+    "exactReconstructedRuntimeMatch": true
+  },
+  "artifacts": [
+    {
+      "path": "foundry.toml",
+      "sha256": "45f1d8753a1cbca3b40d99c3f243f896308db4121e024ae66d55b0dcf2ce3fdf",
+      "kind": "frozen source or test"
+    },
+    {
+      "path": "src/GasSentinel.sol",
+      "sha256": "134705dcfca67b1060ac839ed0d8f0395a43abd7e4b7a19b4ff3cdf38c117364",
+      "kind": "frozen source or test"
+    },
+    {
+      "path": "test/GasSentinel.t.sol",
+      "sha256": "20b683b6c3ea3645f741a8589b623d8d20d774cfce43f0c35e1174d01e4b0c3f",
+      "kind": "frozen source or test"
+    },
+    {
+      "path": "test/GasSentinelInvariant.t.sol",
+      "sha256": "03603666c4e353f2935b80922ae421bd58d65dbeaf9ca8477daa36f32f740bb9",
+      "kind": "frozen source or test"
+    },
+    {
+      "path": "test/GasSentinelReentrancy.t.sol",
+      "sha256": "0fde05487ab9572ed784cf4aa02c428f254fc01b7a6eddf5e91d47ac0a0c878c",
+      "kind": "frozen source or test"
+    },
+    {
+      "path": "test/GasSentinelVault.t.sol",
+      "sha256": "5f8e2e2d2844e7b1299cb6d19c8757c4d1fae921e0841dd050ead53cccd18e88",
+      "kind": "frozen source or test"
+    },
+    {
+      "path": "evidence/stress/extended-regression.txt",
+      "sha256": "c5d3b0cd58188f433c47691234cf4f99894c2d4c82e7b11c52d0096f550cb594",
+      "kind": "recorded regression log",
+      "testsPassed": 50,
+      "fuzzIterations": 30000,
+      "invariantCalls": 131072
+    },
+    {
+      "path": "evidence/stress/regression-seed-42.txt",
+      "sha256": "0a73a712d0287de03846b206717f0d4931975c466703a438d4f0461e3df1cdf0",
+      "kind": "recorded regression log",
+      "testsPassed": 50,
+      "fuzzIterations": 30000,
+      "invariantCalls": 131072
+    },
+    {
+      "path": "evidence/stress/regression-seed-1337.txt",
+      "sha256": "51a6531feaa0bf24c4d61649e3c29dc7087769ba72cfaf067c65e2102a1f3029",
+      "kind": "recorded regression log",
+      "testsPassed": 50,
+      "fuzzIterations": 30000,
+      "invariantCalls": 131072
+    },
+    {
+      "path": "evidence/stress/regression-seed-2026.txt",
+      "sha256": "0d7fcd5ce203d8c73bbc3d2bf8db92d8d2774224b3b96f2e0a38fd1e034bff66",
+      "kind": "recorded regression log",
+      "testsPassed": 50,
+      "fuzzIterations": 30000,
+      "invariantCalls": 131072
+    },
+    {
+      "path": "evidence/stress/creation-verification.json",
+      "sha256": "42d3705400949f5cc44feb854885c5562e2a35e5d604b2e8033655ef6b17b123",
+      "kind": "verification record"
+    },
+    {
+      "path": "evidence/stress/runtime-verification.json",
+      "sha256": "271c0661a876daeb78822d98acac233bf15d37694b9f9987ffc41e17f0bca26d",
+      "kind": "verification record"
+    },
+    {
+      "path": "evidence/stress/stress-summary.json",
+      "sha256": "d1f0f9a5267207aa86810bab4576094565077f56806052e301f567d8046876f9",
+      "kind": "verification record"
+    },
+    {
+      "path": "evidence/stress/release-checksums.txt",
+      "sha256": "8f6bb70d7e3dfbeb42d0e0486cd17dc3f4d6920643352366f86c3a18a3e3c726",
+      "kind": "verification record"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "GS-01",
+      "path": "evidence/atlantic/native/GS-01-result.json",
+      "sha256": "f808a7c1f04ce2e22ef3628d90c21edcc361d20ab74213c1fb63c18443ecc242",
+      "transactionHash": "0xa01f9830f6f460226039aaff809cb74a8b113106193fb1b675b526a5d3146cd8",
+      "acceptanceChecks": 7,
+      "receiptStatus": "0x1",
+      "sponsorFeeWei": "49834000000000",
+      "senderFeeWei": "0"
+    },
+    {
+      "id": "GS-02",
+      "path": "evidence/atlantic/native/GS-02-result.json",
+      "sha256": "5a8156f7e0e9fa7fa37bc972c10c64e5be69278e1302c0797ad2b7da3eb862e7",
+      "transactionHash": "0xde88e12aafb7ac2e8c311f25f202f899dad36128b8a726826cb1db82e5db07fc",
+      "acceptanceChecks": 9,
+      "receiptStatus": "0x0",
+      "sponsorFeeWei": "0",
+      "senderFeeWei": "33875000000000"
+    },
+    {
+      "id": "GS-03",
+      "path": "evidence/atlantic/native/GS-03-result.json",
+      "sha256": "55277a37d1239eceaf3f87f54e2bbaeb9442d888071ad2d0aa295f9c524e9593",
+      "transactionHash": "0x29d58008edd223acc69248727e813999fdeddf8cba6a4dfeda77b92496e5fd40",
+      "acceptanceChecks": 9,
+      "receiptStatus": "0x0",
+      "sponsorFeeWei": "0",
+      "senderFeeWei": "27548000000000"
+    },
+    {
+      "id": "GS-07",
+      "path": "evidence/atlantic/native/GS-07-result.json",
+      "sha256": "4be56552a861c409b1a3632afb7d271f605e27601a395f4a9b4b7ccc5b1b5b16",
+      "transactionHash": "0xe0df785639c567caa6666c8bedd32787355706be598a6a2fd1409bb1d27eb18f",
+      "acceptanceChecks": 7,
+      "receiptStatus": "0x0",
+      "sponsorFeeWei": "49451000000000",
+      "senderFeeWei": "0"
+    },
+    {
+      "id": "GS-08",
+      "path": "evidence/atlantic/native/GS-08-result.json",
+      "sha256": "3583343d9d4d28e373bfb3c5b62f7e1389d0828933d83e8d663d5f12b2674da6",
+      "transactionHash": "0x0db3bc119cdac8117403b6df94e41c4257fb94b813c0211e8902a7237bc63fcf",
+      "acceptanceChecks": 8,
+      "receiptStatus": "0x1",
+      "sponsorFeeWei": "49834000000000",
+      "senderFeeWei": "0"
+    }
+  ],
+  "limitations": [
+    "Native budget and call exhaustion, revocation and paused-policy refusal remain outstanding.",
+    "Vault lifecycle tested with a mock registry; external protocol assumptions remain.",
+    "75% branch coverage; five documented lint warnings.",
+    "Receipt links are references to recorded evidence, not fresh chain reads."
+  ]
+}

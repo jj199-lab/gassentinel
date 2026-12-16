@@ -1,5 +1,6 @@
 // Public read-only bridge for the fixed GasSentinel dashboard. No signing or broadcast.
 import { encodeFunctionData, keccak256, toHex, parseAbi } from 'viem'
+import { normalizeDashboardEnvelope } from '../lib/rpc-envelope.mjs'
 const sentinel='0xef08f0f7da43fbf1d03aa6451222540ce2148925'
 const registry='0x6971878d08a820dcd2ac83a879752788ade4f6c5'
 const A='0x7772402c42ea1c02153190a4d448de031056dcd1', B='0xe20ff81c325fe41b3bf2bfa5c0daf2235a436738', C='0xa03edd838df9a03969f7ce31fdbf1431fbaaF8ae'.toLowerCase()
@@ -23,6 +24,7 @@ export default async function handler(req,res){
  if(req.method!=='POST')return res.status(405).json({error:'POST required'})
  let body=req.body
  try {if(typeof body==='string')body=JSON.parse(body)}catch{return res.status(400).json({error:'Invalid JSON'})}
+ body=normalizeDashboardEnvelope(body)
  if(!permitted(body))return res.status(403).json({jsonrpc:'2.0',id:body?.id??null,error:{code:-32601,message:'Request outside dashboard scope'}})
  try{
   const upstream=await fetch('https://atlantic.dplabs-internal.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:body.id,method:body.method,params:body.params}),signal:AbortSignal.timeout(6500)})
